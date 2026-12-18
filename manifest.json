@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "NeoChat",
+  "version": "1.2.0",
+  "description": "Messenger in a dedicated window with Vim keys and a green CRT theme.",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Open NeoChat"
+  },
+  "background": {
+    "service_worker": "launch.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/messages",
+        "https://www.facebook.com/messages/*"
+      ],
+      "js": [
+        "chat.js"
+      ],
+      "css": [
+        "theme.css"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ]
+}

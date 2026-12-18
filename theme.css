@@ -1,0 +1,120 @@
+html.neo,html.neo body,html.neo body * {
+ --surface-background:#040d09!important;
+ --web-wash:#030a07!important;
+ --wash:#0b2419!important;
+ --card-background:#040d09!important;
+ --nav-bar-background:#030a07!important;
+ --comment-background:#10291d!important;
+ --primary-text:#a2f6b6!important;
+ --secondary-text:#73bc88!important;
+ --primary-icon:#89eda1!important;
+ --secondary-icon:#66bb83!important;
+ --divider:#235839!important;
+ --accent:#64ffa0!important;
+ --hover-overlay:#64ffa022!important;
+ --input-background:#0b2419!important;
+ --messenger-card-background:#040d09!important;
+}
+html.neo body :is(div,span,a,p,h1,h2,h3,input,textarea,button,b,strong) {
+ font-family:"Cascadia Mono",Consolas,monospace!important;
+}
+html.neo body,html.neo [role=main]{background:#040d09!important;color:#a2f6b6!important}
+html.neo [role=navigation]{background:#030a07!important;border-right:1px solid #235839}
+/* Facebook chrome only. Leave the thread header and sidebar intact. */
+html.neo-layout,html.neo-layout body,html.neo-layout body *{
+ --header-height:0px!important;
+ --header-height-desktop:0px!important;
+
+}
+html.neo-layout body [role=banner]:not(main *,[role=main] *,[data-neo-thread] *,[role=dialog] *),
+html.neo-layout body :is(header,nav,[role=navigation]):has(a[href*="/reel"]):has(a:is([href="/"],[href="https://www.facebook.com/"])):not(main *,[role=main] *,[role=dialog] *){
+ display:none!important;
+}
+html.neo :is(h1,h2,h3) span{color:#ceffcf!important}
+html.neo :is(input,textarea,[contenteditable=true]){color:#a2f6b6!important;caret-color:#8aff96!important}
+html.neo [contenteditable=true]:focus{box-shadow:0 2px #8aff96!important}
+html.neo a[href*="/messages/t/"],html.neo a[href*="/messages/e2ee/t/"]{border-radius:4px!important}
+html.neo a:is([aria-current=page],[data-neo-selected]){background:#0c2619!important;box-shadow:inset 3px 0 #64ffa0!important}
+html.neo body [data-neo-bg]{background-color:#06120c!important}
+html.neo body [data-neo-bg=soft]{background-color:#102c1c!important}
+html.neo body [data-neo-text]{color:#a2f6b6!important}
+html.neo body [data-neo-text=muted]{color:#78c697!important}
+html.neo-layout body :is([role=main],[role=navigation],div[style*="100vh"]){max-height:calc(100vh - 28px)!important}
+html.neo *{scrollbar-color:#387b4a #041108}
+
+
+/* Thread overrides. Keep media inside message rows and avatars intact. */
+html.neo body :is(main,[role=main],[data-neo-thread]){
+ background:#040d09!important;
+ isolation:isolate;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is(div,span,section,header,footer,button,a,p,article,aside,ul,li,form,textarea,input):not([role=img],[role=img] *,[role=progressbar],[role=dialog] *){
+ background-color:transparent!important;
+ color:#a2f6b6!important;
+ -webkit-text-fill-color:currentColor!important;
+ border-color:#235839!important;
+ text-shadow:none!important;
+ mix-blend-mode:normal!important;
+ backdrop-filter:none!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is(div,span,section,header,footer,button,a,p,article,aside,ul,li,form,textarea,input):not([role=img],[role=img] *,[role=dialog] *,[role=row] [style*="url("],[role=listitem] [style*="url("],a[style*="url("],[role=button][style*="url("]),
+html.neo body :is(main,[role=main],[data-neo-thread]) :is(div,section,header,footer,article)::before,
+html.neo body :is(main,[role=main],[data-neo-thread]) :is(div,section,header,footer,article)::after{
+ background-image:none!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is([role=grid],[role=log],[role=list],header,footer,div:has([role=row])){
+ background:#040d09!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is(img[alt=""],video[muted],canvas,[role=img][aria-hidden=true]):is([aria-hidden=true],[aria-hidden=true] *,[style*="object-fit: cover"]):not([role=row] *,[role=listitem] *,[role=button] *,a *,header *,[role=log] *,[role=grid] *){
+ visibility:hidden!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is([role=row],[role=listitem],[role=log]) div[dir=auto]:not([contenteditable], [contenteditable] *,[role=button] *,div[dir=auto] div[dir=auto]){
+ background:#0c2619!important;
+ border-radius:0px!important;
+ padding:6px 10px!important;
+ box-sizing:border-box!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is(a,a span,[role=button] svg,button svg){
+ color:#64ffa0!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is([role=button],button) svg:not(:has(image)) :is(path,circle,rect,polygon):not([fill=none]){
+ fill:#64ffa0!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) :is([role=button],button):hover{
+ background-color:#235839!important;
+}
+html.neo body :is(main,[role=main],[data-neo-thread]) [contenteditable=true]{
+ background:#0b2419!important;
+}
+
+
+/* Green phosphor terminal. Keep the raster static and leave media unfiltered. */
+html.neo body :is(span,p,h1,h2,h3,label,input,textarea,[dir=auto],[contenteditable=true]):not([role=img] *,[role=img]){
+ text-shadow:0 0 5px #54ff8052!important;
+}
+html.neo body :is(input,textarea,[contenteditable=true]){
+ caret-color:#8aff96!important;
+ caret-shape:block!important;
+}
+html.neo body ::selection{background:#94ffab!important;color:#041109!important;text-shadow:none!important}
+html.neo body :is(nav,[role=navigation]) :is(a,span,div[dir=auto]){
+ color:#95eaaa!important;
+}
+html.neo body :is(nav,[role=navigation]) a[href*="/messages/"]{
+ border-radius:0!important;
+ border-left:2px solid transparent!important;
+}
+html.neo body a[data-neo-selected],html.neo body a[aria-current=page][href*="/messages/"]{
+ background:#123d23!important;
+ box-shadow:inset 4px 0 #83ff9f,inset 0 0 16px #60ff7517!important;
+ outline:none!important;
+}
+html.neo body a[data-neo-selected] span{color:#dcffdf!important}
+html.neo body :is(main,[role=main],[data-neo-thread]) [contenteditable=true]:focus{
+ box-shadow:inset 3px 0 #83ff9f,0 1px #418657!important;
+}
+@media(prefers-contrast:more){
+ html.neo body *{text-shadow:none!important}
+}
+html.neo-layout body [data-neo-filters]{display:none!important}
+html.neo-layout:not(.neo) a[data-neo-selected]{outline:2px solid Highlight!important;outline-offset:-3px!important}
